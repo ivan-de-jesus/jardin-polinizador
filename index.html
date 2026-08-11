@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jardín Polinizador | Control de Bomba</title>
+  <meta name="theme-color" content="#101413">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SISTEMA DE RIEGO REMOTO</p>
+        <h1>Jardín Polinizador</h1>
+        <p class="subtitle">Control y monitoreo de la bomba de agua</p>
+      </div>
+
+      <div class="connection-badge" id="connectionBadge">
+        <span class="connection-dot"></span>
+        <span>Modo local</span>
+      </div>
+    </header>
+
+    <section class="control-panel">
+      <div class="pump-card">
+        <div class="pump-heading">
+          <div>
+            <span class="section-label">CONTROL PRINCIPAL</span>
+            <h2>Bomba de agua</h2>
+          </div>
+          <span id="pumpStatusPill" class="status-pill off">APAGADA</span>
+        </div>
+
+        <div class="power-area">
+          <button
+            id="powerButton"
+            class="power-button off"
+            type="button"
+            aria-label="Encender bomba"
+            aria-pressed="false"
+          >
+            <span class="power-ring">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 8v22" />
+                <path d="M20 15.5A23 23 0 1 0 44 15.5" />
+              </svg>
+            </span>
+          </button>
+
+          <p id="powerInstruction" class="power-instruction">
+            Presiona para encender
+          </p>
+
+          <div class="runtime-live">
+            <span>Tiempo en este encendido</span>
+            <strong id="currentRuntime">00:00:00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <article class="metric-card">
+          <span class="metric-icon">↻</span>
+          <div>
+            <span class="metric-label">Encendidos hoy</span>
+            <strong id="startsToday">0</strong>
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-icon">◷</span>
+          <div>
+            <span class="metric-label">Tiempo de riego hoy</span>
+            <strong id="runtimeToday">0 min</strong>
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-icon">⌁</span>
+          <div>
+            <span class="metric-label">Último encendido</span>
+            <strong id="lastStart">Sin registro</strong>
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-icon">●</span>
+          <div>
+            <span class="metric-label">Estado</span>
+            <strong id="statusMetric">Apagada</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="dashboard-card">
+        <div class="card-header">
+          <div>
+            <span class="section-label">RESUMEN DIARIO</span>
+            <h3>Actividad de la bomba</h3>
+          </div>
+          <span id="todayLabel" class="date-chip"></span>
+        </div>
+
+        <div class="activity-bars">
+          <div class="activity-row">
+            <div class="activity-copy">
+              <span>Encendidos</span>
+              <strong id="startsBarValue">0</strong>
+            </div>
+            <div class="bar-track">
+              <div id="startsBar" class="bar-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="activity-row">
+            <div class="activity-copy">
+              <span>Minutos de riego</span>
+              <strong id="minutesBarValue">0</strong>
+            </div>
+            <div class="bar-track">
+              <div id="minutesBar" class="bar-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dashboard-card history-card">
+        <div class="card-header">
+          <div>
+            <span class="section-label">BITÁCORA</span>
+            <h3>Últimos eventos</h3>
+          </div>
+          <button id="clearHistory" class="ghost-button" type="button">
+            Limpiar
+          </button>
+        </div>
+
+        <div id="eventList" class="event-list">
+          <div class="empty-state">
+            Aún no hay eventos registrados.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Jardín Polinizador</span>
+      <span>•</span>
+      <span>Control ESP32 + Firebase listo para integrar</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
